@@ -1,40 +1,4 @@
-5. Threading Model
-
-This is a favorite interview topic.
-
-Questions:
-
-What is Netty?
-What is an Event Loop?
-How many threads does WebFlux create?
-What is Event Loop Starvation?
-
-
-6. Backpressure
-7. 7. Hot vs Cold Publishers
-
-Streaming Responses
-
-Context Propagation
-
-Equivalent of ThreadLocal in reactive systems.
-
-Traditional:
-
-ThreadLocal<String>
-
-Reactive:
-
-Context
-
-Very important for:
-
-Correlation IDs
-Tracing
-Authentication
-
-
-## Reactive Programming
+# Reactive Programming
 ```
 10000 requests
       ↓
