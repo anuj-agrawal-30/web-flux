@@ -1,0 +1,12 @@
+logging:
+#  file:
+#    name: logs/application.log
+
+  level:
+    root: INFO
+
+
+#Using a custom path
+#logging:
+#  file:
+#    path: /var/log/myapp

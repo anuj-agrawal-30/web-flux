@@ -2,6 +2,7 @@ package com.walmart.controller;
 
 import com.walmart.model.User;
 import com.walmart.service.UserService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,6 +15,7 @@ import java.time.Duration;
 
 @RestController
 @RequestMapping("/api")
+@Slf4j
 public class AppController {
 
     @Autowired
@@ -37,11 +39,13 @@ public class AppController {
 
     @GetMapping("/user-mvc")
     public User getUserMvc() {
+        log.info("getUserMvc - Method starts here");
         return new User("Anuj-mvc", 1L);
     }
 
     @GetMapping("/user-webflux")
     public Mono<User> getUserWebFlux() {
+        log.info("getUserWebFlux - Method starts here");
         return Mono.just(
                 new User("Anuj-webflux", 2L)
         );
@@ -53,11 +57,13 @@ public class AppController {
      */
     @GetMapping("/user-slow")
     public Mono<User> slow() {
+        log.info("slow - Method starts here");
         return Mono.just( new User("Anuj-webflux", 3L)).delayElement(Duration.ofSeconds(5));
     }
 
     @GetMapping("/user-list")
     public Flux<User> getUserFlux() {
+        log.info("getUserFlux - Method starts here");
         return Flux.just(
                 new User( "Anuj",1L),
                 new User( "Rahul",2L),
@@ -67,6 +73,7 @@ public class AppController {
 
     @GetMapping("/user-fluxToMono")
     public Mono<User> fluxToMono() {
+        log.info("fluxToMono - Method starts here");
         Flux<User> flux = Flux.just(
                 new User( "Anuj",10L),
                 new User( "Rahul",20L),
@@ -78,6 +85,7 @@ public class AppController {
 
     @GetMapping("/user-monoToFlux")
     public Flux<User> monoToFlux() {
+        log.info("monoToFlux - Method starts here");
         Mono<User> userMono = Mono.just(new User("Anuj",100l));
         Flux<User> flux = userMono.flux();
         return flux;
@@ -85,6 +93,7 @@ public class AppController {
 
     @GetMapping("/todo")
     public Mono<String> todo() {
+        log.info("todo - Method starts here");
         return userService.getTodo();
     }
 }
