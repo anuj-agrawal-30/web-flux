@@ -46,5 +46,31 @@
       <scope>compile</scope>
     </dependency>
 
+    <!--      Spring Boot Actuator → exposes HTTP endpoints.-->
+      <dependency>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-actuator</artifactId>
+      </dependency>
+
+    <!--      Micrometer Prometheus Registry → knows how to render metrics in Prometheus format.-->
+    <!--      /actuator/prometheus (if a Prometheus registry is present) -->
+    <!--       It does not run an HTTP server.     -->
+      <dependency>
+          <groupId>io.micrometer</groupId>
+          <artifactId>micrometer-registry-prometheus</artifactId>
+      </dependency>
+
   </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>3.3.12</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 </project>

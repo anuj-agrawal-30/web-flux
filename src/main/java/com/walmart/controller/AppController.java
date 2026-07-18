@@ -21,6 +21,9 @@ public class AppController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private CustomMatrix customMatrix;
+
 
     // Think: Mono<User> means A User will arrive later
 
@@ -40,6 +43,11 @@ public class AppController {
     @GetMapping("/user-mvc")
     public User getUserMvc() {
         log.info("getUserMvc - Method starts here");
+        // Matrix Exposure
+        customMatrix.getSuceessCounter().increment();
+        customMatrix.getFailCounter().increment();
+        customMatrix.getTimer().record(Duration.ofMillis(150));
+        customMatrix.getCache().put(1l,"Anuj");
         return new User("Anuj-mvc", 1L);
     }
 
