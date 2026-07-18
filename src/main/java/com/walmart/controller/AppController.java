@@ -40,14 +40,27 @@ public class AppController {
     //Flux<User> flux = getUsers();
     //Mono<User> first = flux.next();
 
-    @GetMapping("/user-mvc")
-    public User getUserMvc() {
-        log.info("getUserMvc - Method starts here");
+
+    @GetMapping("/custom-matrix")
+    public User customMatrix() {
+        log.info("customMatrix - Method starts here");
         // Matrix Exposure
         customMatrix.getSuceessCounter().increment();
         customMatrix.getFailCounter().increment();
+
         customMatrix.getTimer().record(Duration.ofMillis(150));
+
         customMatrix.getCache().put(1l,"Anuj");
+
+        customMatrix.getUploadSizeSummary().record(100 * Math.random());
+
+
+        return new User("Anuj-mvc", 1L);
+    }
+
+    @GetMapping("/user-mvc")
+    public User getUserMvc() {
+        log.info("getUserMvc - Method starts here");
         return new User("Anuj-mvc", 1L);
     }
 

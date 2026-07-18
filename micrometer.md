@@ -171,3 +171,39 @@ Gauge.builder("user.cache.size",
                 Map::size)
         .register(registry);
 ```
+
+### DistributionSummary
+Suppose your application receives file uploads.
+<br> Each upload has a different size.
+```
+File 1 → 120 KB
+File 2 → 450 KB
+File 3 → 2 MB
+File 4 → 800 KB
+```
+You want to monitor:
+```
+- Average upload size
+- Total bytes uploaded
+- Largest upload
+- Distribution of upload sizes
+```
+A DistributionSummary records samples.
+```
+120
+450
+2048
+800
+```
+
+```
+private final DistributionSummary uploadSizeSummary;
+
+uploadSizeSummary = DistributionSummary.builder("upload.size.bytes")
+                .description("Size of uploaded files")
+                .baseUnit("bytes")
+                .register(registry);
+
+uploadSizeSummary.record(file.length);
+
+```

@@ -72,3 +72,8 @@ Time	user_fetch_count_total
 10:00:10	15
 ```
 Now Prometheus has a complete time series.
+
+### where Prometheus stores data
+No. Prometheus does not keep everything in RAM. It stores metrics primarily on disk in its own Time Series Database (TSDB), while using RAM as a cache for efficient querying and ingestion.
+
+Prometheus uses its own embedded Time Series Database (TSDB), not MySQL or PostgreSQL. Metrics are scraped from applications, written to a write-ahead log, compacted into compressed time-series blocks on disk, and indexed for efficient querying. RAM is used for active series, indexing, and query execution, while historical data resides on disk.
